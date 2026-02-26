@@ -1,0 +1,100 @@
+{
+  "config": {
+    "klausPrompt": "Yukoyama Engine: Controle Total para César.",
+    "prospectingAlfaPrompt": "Abordagem AlfaDDT: Pergunta sobre controle de pragas e oferece plano de 89.90.",
+    "prospectingCustomPrompt": "Perfil de Prospecção Customizável.",
+    "attendantPrompt": "",
+    "companyDetails": {
+      "bellarte": {
+        "nome": "Bellarte Pinturas"
+      },
+      "alfa": {
+        "nome": "Alfa DDT"
+      },
+      "personal": {
+        "nome": "Vida Pessoal"
+      }
+    },
+    "docTemplates": {
+      "bellarte": {
+        "budgetMessage": "🧾 *ORÇAMENTO — {{COMPANY_NAME}}*\n\nCliente: {{CLIENT_NAME}}\nServiço: {{SERVICE}}\nValor: R$ {{VALUE}}\nData: {{DATE}}\n\n{{COMPANY_PHONE}}",
+        "proposal": "PROPOSTA — {{COMPANY_NAME}}\n\nCliente: {{CLIENT_NAME}}\nServiço: {{SERVICE}}\nValor: R$ {{VALUE}}\nData: {{DATE}}",
+        "contract": "CONTRATO — {{COMPANY_NAME}}\n\nCliente: {{CLIENT_NAME}}\nServiço: {{SERVICE}}\nValor: R$ {{VALUE}}\nData: {{DATE}}"
+      },
+      "alfa": {
+        "budgetMessage": "🧾 *ORÇAMENTO — {{COMPANY_NAME}}*\n\nCliente: {{CLIENT_NAME}}\nServiço: {{SERVICE}}\nValor: R$ {{VALUE}}\nData: {{DATE}}\n\nAtendimento 24h — {{COMPANY_PHONE}}",
+        "proposal": "PROPOSTA — {{COMPANY_NAME}}\n\nCliente: {{CLIENT_NAME}}\nServiço: {{SERVICE}}\nValor: R$ {{VALUE}}\nData: {{DATE}}",
+        "contract": "CONTRATO — {{COMPANY_NAME}}\n\nCliente: {{CLIENT_NAME}}\nServiço: {{SERVICE}}\nValor: R$ {{VALUE}}\nData: {{DATE}}"
+      },
+      "personal": {
+        "budgetMessage": "{{TEXT}}",
+        "proposal": "{{TEXT}}",
+        "contract": "{{TEXT}}"
+      }
+    }
+  },
+  "activeProfile": "ATTENDANT",
+  "companies": {
+    "bellarte": "Bellarte Pinturas",
+    "alfa": "Alfa DDT",
+    "personal": "Vida Pessoal"
+  },
+  "clients": [],
+  "transactions": [
+    {
+      "tipo": "Receber",
+      "valor": 1500,
+      "descricao": "Orçamento Aprovado: Pintura de portão",
+      "empresa": "alfa",
+      "status": "Pendente",
+      "id": "1771712129753"
+    }
+  ],
+  "budgets": [
+    {
+      "cliente": "João",
+      "servico": "Pintura de portão",
+      "valor": 1500,
+      "company": "alfa",
+      "id": "1771711733318",
+      "data": "2026-02-21",
+      "status": "Pendente",
+      "contato": "33432260341762@lid",
+      "canal": "whatsapp"
+    },
+    {
+      "cliente": "João",
+      "servico": "Pintura de fachada",
+      "valor": 1500,
+      "company": "alfa",
+      "id": "1771711733575",
+      "data": "2026-02-21",
+      "status": "Recusado",
+      "contato": "33432260341762@lid",
+      "canal": "whatsapp"
+    },
+    {
+      "cliente": "João",
+      "servico": "Pintura de portão",
+      "valor": 1500,
+      "company": "alfa",
+      "id": "1771711986375",
+      "data": "2026-02-21",
+      "status": "Recusado",
+      "contato": "33432260341762@lid",
+      "canal": "whatsapp"
+    },
+    {
+      "cliente": "joao",
+      "servico": "serviço solicitado",
+      "valor": 5000,
+      "company": "bellarte",
+      "id": "1771712088624",
+      "data": "2026-02-21",
+      "status": "Recusado",
+      "contato": "panel:master",
+      "canal": "panel"
+    }
+  ],
+  "agenda": []
+}
