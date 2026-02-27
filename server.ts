@@ -394,7 +394,8 @@ async function runCoreAgent(params: {
     const toolCalls = (response.output || []).filter((it: any) => it && it.type === 'function_call');
     if (!toolCalls.length) break;
 
-    for (const toolCall of toolCalls) {
+    for (const toolCallRaw of toolCalls) {
+      const toolCall: any = toolCallRaw;
       const name = toolCall.name;
       let args: any = {};
       try {
@@ -425,7 +426,7 @@ async function runCoreAgent(params: {
           if (ap.includes('ALFA')) return 'alfa';
           return 'bellarte';
         })());
-        db.budgets.push({
+        const budget = {
           ...args,
           id,
           data: new Date().toISOString().split('T')[0],
@@ -433,14 +434,15 @@ async function runCoreAgent(params: {
           contato,
           canal: channel,
           company: inferredCompany,
-        });
+        };
+        db.budgets.push(budget);
         didMutateDb = true;
 
         // Notifica Master no WhatsApp quando veio de um cliente
         if (channel === 'whatsapp' && !isMaster && wwClient) {
           try {
-            const resumo = `📝 *ORÇAMENTO PENDENTE*\nID: *${id}*\nCliente: ${args.cliente}\nServiço: ${args.servico}\nValor: R$ ${Number(args.valor).toFixed(2)}\nContato: ${from}\n\nResponda: *APROVAR ${id}* ou *RECUSAR ${id}*`;
-            await wwClient.sendMessage(CESAR_NUMBER, resumo);
+            const summary = `📝 *ORÇAMENTO PENDENTE*\nID: *${id}*\nCliente: ${args.cliente}\nServiço: ${args.servico}\nValor: R$ ${Number(args.valor).toFixed(2)}\nContato: ${from}\n\nResponda: *APROVAR ${id}* ou *RECUSAR ${id}*`;
+            await wwClient.sendMessage(CESAR_NUMBER, summary);
           } catch (e: any) {
             addLog(`Falha ao notificar Master: ${e?.message || e}`, 'sys');
           }
@@ -453,7 +455,7 @@ async function runCoreAgent(params: {
         try {
           const pdfBuf = await generateBudgetPdfBuffer(db, budget);
           const media = new MessageMedia('application/pdf', pdfBuf.toString('base64'), `orcamento-${id}.pdf`);
-          await wwClient.sendMessage(CESAR_NUMBER, media, { caption: summary });
+          await wwClient.sendMessage(CESAR_NUMBER, media, { caption: `Orçamento pendente ID ${id}` });
         } catch (e: any) {
           addLog(`Falha ao gerar/enviar PDF do orçamento ao mestre: ${e?.message || e}`, 'sys');
         }
@@ -567,6 +569,25 @@ wwClient.on('ready', () => {
   currentState.status = 'connected';
   addLog('Klaus Pocket pronto para o Mestre César.', 'sys');
 });
+
+
+let isWhatsAppInitializing = false;
+
+async function safeInitializeWhatsApp() {
+  if (isWhatsAppInitializing) return;
+  isWhatsAppInitializing = true;
+  currentState.status = 'starting';
+  try {
+    await wwClient.initialize();
+  } catch (e: any) {
+    currentState.connected = false;
+    currentState.qr = null;
+    currentState.status = 'error';
+    addLog(`Falha ao iniciar WhatsApp: ${e?.message || e}`, 'sys');
+  } finally {
+    isWhatsAppInitializing = false;
+  }
+}
 
 // Aprovação/Recusa por WhatsApp (hard rule)
 async function applyBudgetDecision(id: string, action: 'Aprovado' | 'Recusado') {
@@ -957,7 +978,7 @@ app.post('/api/system/restart-whatsapp', async (req, res) => {
     currentState.connected = false;
     currentState.status = 'restarting';
     setTimeout(() => {
-      wwClient.initialize();
+      void safeInitializeWhatsApp();
     }, 400);
     res.json({ status: 'restarting' });
   } catch (e: any) {
@@ -979,7 +1000,7 @@ app.post('/api/system/stop-whatsapp', async (req, res) => {
 
 app.post('/api/system/start-whatsapp', async (req, res) => {
   try {
-    wwClient.initialize();
+    await safeInitializeWhatsApp();
     currentState.status = 'starting';
     res.json({ status: 'starting' });
   } catch (e: any) {
@@ -1046,4 +1067,4 @@ app.listen(PORT, '0.0.0.0', () => {
 });
 
 // inicia WhatsApp
-wwClient.initialize();
+void safeInitializeWhatsApp();

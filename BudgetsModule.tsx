@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import { useApp } from '../../context/AppContext';
-import { Budget } from '../../types';
+import { useApp } from './context/AppContext';
 
 const BudgetsModule: React.FC = () => {
   const { budgets, setBudgets, executeAction, syncAll } = useApp();
@@ -9,6 +8,8 @@ const BudgetsModule: React.FC = () => {
   const filteredBudgets = budgets.filter(b => filter === 'Todos' || b.status === filter);
 
   const updateStatus = async (id: string, status: 'Aprovado' | 'Recusado') => {
+    let updatedBudgets = budgets;
+
     // Decisão oficial fica no servidor (ele também envia ao cliente quando aprovado)
     const res = await fetch('http://localhost:3001/api/budgets/decision', {
       method: 'POST',
@@ -18,6 +19,7 @@ const BudgetsModule: React.FC = () => {
     if (res.ok) {
       const data = await res.json();
       if (Array.isArray(data?.budgets)) {
+        updatedBudgets = data.budgets;
         setBudgets(data.budgets);
         await syncAll({ budgets: data.budgets });
       }
@@ -25,7 +27,7 @@ const BudgetsModule: React.FC = () => {
 
     // Se aprovado, registra uma transação "Receber" (painel)
     if (status === 'Aprovado') {
-      const budget = budgets.find(b => b.id === id);
+      const budget = updatedBudgets.find((b: any) => b.id === id);
       if (budget) {
         await executeAction('add_transaction', {
           tipo: 'Receber',

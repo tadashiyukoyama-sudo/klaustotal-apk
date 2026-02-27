@@ -1,7 +1,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
-import { GoogleGenAI, Modality, Blob } from '@google/genai';
-import { useApp } from '../../context/AppContext';
+import { GoogleGenAI, Modality } from '@google/genai';
+import { useApp } from './context/AppContext';
 
 const VoiceModule: React.FC = () => {
   // Fix: Replaced non-existent checklist property with agenda from AppContextType
@@ -12,7 +12,6 @@ const VoiceModule: React.FC = () => {
   const [isConnecting, setIsConnecting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   
-  const audioContextRef = useRef<AudioContext | null>(null);
   const sessionPromiseRef = useRef<Promise<any> | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const animationRef = useRef<number | null>(null);
@@ -52,7 +51,6 @@ const VoiceModule: React.FC = () => {
       // Chave do Jarvis (Gemini) vem do .env.local via Vite
       const ai = new GoogleGenAI({ apiKey: (import.meta as any).env.VITE_GEMINI_API_KEY });
       const outCtx = new (window.AudioContext || (window as any).webkitAudioContext)({ sampleRate: 24000 });
-      audioContextRef.current = outCtx;
       
       let nextStartTime = 0;
       const sources = new Set<AudioBufferSourceNode>();
@@ -194,8 +192,13 @@ const VoiceModule: React.FC = () => {
 
   const stopSession = () => {
     stopScreenShare();
-    sessionPromiseRef.current?.then(session => { try { session.close(); } catch(e) {} });
+    const currentSession = sessionPromiseRef.current;
     sessionPromiseRef.current = null;
+    currentSession?.then((session) => {
+      try {
+        session.close();
+      } catch (e) {}
+    });
     setIsActive(false);
     setIsConnecting(false);
   };
