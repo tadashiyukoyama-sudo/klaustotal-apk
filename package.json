@@ -1,15 +1,15 @@
-
 {
-  "name": "klaus-os-local",
+  "name": "klaus-3.0-release",
   "private": true,
-  "version": "2.0.0",
+  "version": "3.0.0",
   "type": "module",
   "scripts": {
     "dev": "concurrently \"npm run server\" \"npm run client\"",
     "client": "vite",
-    "server": "tsx server.ts",
+    "server": "tsx backend/server.ts",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "release:zip": "zip -r klaus-3.0-release.zip backend frontend storage index.tsx App.tsx package.json README.md .gitignore tsconfig.json vite.config.ts -x \"**/node_modules/**\" \"**/.wwebjs_auth/**\" \"*.env\""
   },
   "dependencies": {
     "react": "^19.0.0",
