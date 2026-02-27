@@ -1,10 +1,10 @@
 
 import React, { useState } from 'react';
-import { useApp } from '../../context/AppContext';
-import { askCore } from '../../services/coreService';
+import { useApp } from './context/AppContext';
+import { askCore } from './coreService';
 
 const DashboardModule: React.FC = () => {
-  const { status, transactions, budgets, config, executeAction, resetSession } = useApp();
+  const { status, transactions, budgets } = useApp();
   const [aiAnalysis, setAiAnalysis] = useState<string>('Protocolo Klaus OS V2.5 inicializado. Aguardando diretivas...');
   const [telemetry, setTelemetry] = useState<{msg: string, id: number}[]>([]);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
@@ -117,6 +117,15 @@ const DashboardModule: React.FC = () => {
           <h3 className="text-xs font-black uppercase tracking-[0.4em] text-slate-500 mb-8 flex items-center gap-3">
             📋 Orçamentos Recentes
           </h3>
+          {telemetry.length > 0 && (
+            <div className="mb-6 space-y-2">
+              {telemetry.map((t) => (
+                <p key={t.id} className="text-[9px] font-mono text-slate-500 truncate">
+                  {t.msg}
+                </p>
+              ))}
+            </div>
+          )}
           <div className="space-y-4">
             {pendingBudgets.length === 0 && <p className="text-[10px] text-slate-700 italic">Nenhum orçamento pendente.</p>}
             {pendingBudgets.slice(0, 5).map(b => (

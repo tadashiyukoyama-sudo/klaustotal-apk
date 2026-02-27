@@ -1,7 +1,7 @@
 
 import React, { useState, useMemo } from 'react';
-import { Transaction } from '../../types';
-import { useApp } from '../../context/AppContext';
+import { Transaction } from './types';
+import { useApp } from './context/AppContext';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell, Legend } from 'recharts';
 
 const FinanceModule: React.FC = () => {

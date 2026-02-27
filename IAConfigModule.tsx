@@ -1,7 +1,7 @@
 
 import React, { useEffect, useState } from 'react';
-import { IAProfile, CompanyNames } from '../../types';
-import { useApp } from '../../context/AppContext';
+import { IAProfile } from './types';
+import { useApp } from './context/AppContext';
 
 const IAConfigModule: React.FC = () => {
   const { config, setConfig, activeProfile, setActiveProfile, companies, setCompanies } = useApp();

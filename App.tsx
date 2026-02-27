@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
 import { ModuleType } from './types';
 import Sidebar from './components/Sidebar';
-import DashboardModule from './modules/Dashboard/DashboardModule';
-import IAConfigModule from './modules/IAConfig/IAConfigModule';
-import ClientsModule from './modules/Clients/ClientsModule';
-import FinanceModule from './modules/Finance/FinanceModule';
-import BudgetsModule from './modules/Budgets/BudgetsModule';
-import ModelsModule from './modules/Models/ModelsModule';
-import WhatsAppModule from './modules/WhatsApp/WhatsAppModule';
-import VoiceModule from './modules/Voice/VoiceModule';
+import DashboardModule from './DashboardModule';
+import IAConfigModule from './IAConfigModule';
+import ClientsModule from './ClientsModule';
+import FinanceModule from './FinanceModule';
+import BudgetsModule from './BudgetsModule';
+import ModelsModule from './ModelsModule';
+import WhatsAppModule from './WhatsAppModule';
+import VoiceModule from './VoiceModule';
 import { AppProvider } from './context/AppContext';
 
 const AppContent: React.FC = () => {

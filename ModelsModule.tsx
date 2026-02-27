@@ -1,7 +1,7 @@
 
 import React, { useState } from 'react';
-import { useApp } from '../../context/AppContext';
-import { Client } from '../../types';
+import { useApp } from './context/AppContext';
+import { Client } from './types';
 
 interface DocumentTemplate {
   id: string;
@@ -9,7 +9,6 @@ interface DocumentTemplate {
   category: 'Comercial' | 'Jurídico' | 'WhatsApp';
   icon: string;
   templateKey: 'proposal' | 'contract' | 'budgetMessage';
-  color: string;
 }
 
 const ModelsModule: React.FC = () => {
@@ -21,9 +20,9 @@ const ModelsModule: React.FC = () => {
   const [isGenerating, setIsGenerating] = useState(false);
 
   const templates: DocumentTemplate[] = [
-    { id: 'proposal', title: 'Proposta / Orçamento (Modelo)', category: 'Comercial', icon: '📄', color: 'text-amber-500', templateKey: 'proposal' },
-    { id: 'contract', title: 'Contrato (Modelo)', category: 'Jurídico', icon: '🛡️', color: 'text-blue-500', templateKey: 'contract' },
-    { id: 'wa', title: 'Mensagem WhatsApp (Orçamento)', category: 'WhatsApp', icon: '💬', color: 'text-emerald-500', templateKey: 'budgetMessage' },
+    { id: 'proposal', title: 'Proposta / Orçamento (Modelo)', category: 'Comercial', icon: '📄', templateKey: 'proposal' },
+    { id: 'contract', title: 'Contrato (Modelo)', category: 'Jurídico', icon: '🛡️', templateKey: 'contract' },
+    { id: 'wa', title: 'Mensagem WhatsApp (Orçamento)', category: 'WhatsApp', icon: '💬', templateKey: 'budgetMessage' },
   ];
 
   const renderTemplate = (tpl: string, vars: Record<string, string>) => {

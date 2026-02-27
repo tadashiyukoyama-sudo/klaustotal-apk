@@ -1,10 +1,10 @@
 
 import React, { useState, useEffect, useRef } from 'react';
-import { useApp } from '../../context/AppContext';
-import { askKlaus } from '../../services/geminiService';
+import { useApp } from './context/AppContext';
+import { askKlaus } from './geminiService';
 
 const WhatsAppModule: React.FC = () => {
-  const { status, executeAction } = useApp();
+  const { executeAction } = useApp();
   const [qrCode, setQrCode] = useState<string | null>(null);
   const [nexusStatus, setNexusStatus] = useState('offline');
   const [logs, setLogs] = useState<{msg: string, type: 'ia' | 'sys' | 'user', time: string}[]>([]);

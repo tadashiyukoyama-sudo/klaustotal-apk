@@ -1,7 +1,7 @@
 
 import React, { useState, useMemo } from 'react';
-import { Client } from '../../types';
-import { useApp } from '../../context/AppContext';
+import { Client } from './types';
+import { useApp } from './context/AppContext';
 
 const ClientsModule: React.FC = () => {
   const { clients, setClients, executeAction, companies, syncAll } = useApp();
@@ -57,7 +57,24 @@ const ClientsModule: React.FC = () => {
         try {
           const imported = JSON.parse(event.target?.result as string);
           if (Array.isArray(imported)) {
-            const merged = [...clients, ...imported];
+            const sanitized: Client[] = imported
+              .filter((c: any) => c?.nome && c?.telefone)
+              .map((c: any) => ({
+                id: String(c.id || Date.now() + Math.random()),
+                nome: String(c.nome),
+                telefone: String(c.telefone),
+                empresa: String(c.empresa || companies.bellarte),
+                status: c.status || 'Lead',
+                observacoes: String(c.observacoes || ''),
+              }));
+
+            const byKey = new Map<string, Client>();
+            [...clients, ...sanitized].forEach((c) => {
+              const key = `${c.nome.toLowerCase()}::${c.telefone}`;
+              byKey.set(key, c);
+            });
+
+            const merged = Array.from(byKey.values());
             setClients(merged);
             // garante persistência no db.json
             await syncAll({ clients: merged });
