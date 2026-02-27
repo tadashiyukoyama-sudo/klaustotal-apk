@@ -1,20 +1,50 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Klaus OS 3.0 Release
 
-# Run and deploy your AI Studio app
+Sistema operacional comercial com IA supervisionada.
 
-This contains everything you need to run your app locally.
+## Visão 3.0
+- Correção do fluxo de orçamento com status **Pendente → Aprovado/Recusado**.
+- Memória persistente de conversas com retenção de 30 dias.
+- Estrutura modular preparada para expansão multiempresa.
+- Logger estruturado para tool calls, erros, envios e falhas de API.
 
-View your app in AI Studio: https://ai.studio/apps/drive/1q-kjKStWQnkHE3QWQtykuTABiT6Qs1-n
+## Arquitetura
+```
+klaus-3.0/
+├── backend/
+│   ├── core/
+│   ├── tools/
+│   ├── whatsapp/
+│   ├── memory/
+│   ├── pdf/
+│   ├── db/
+│   └── server.ts
+├── frontend/
+│   ├── modules/
+│   ├── context/
+│   └── App.tsx
+├── storage/
+│   ├── db.json
+│   └── templates/
+├── .env
+├── package.json
+└── README.md
+```
 
-## Run Locally
+## Rodando localmente
+```bash
+npm install
+npm run dev
+```
 
-**Prerequisites:**  Node.js
+## Fluxo de Orçamentos 3.0
+1. Cliente solicita.
+2. IA executa `add_budget` e grava como **Pendente**.
+3. PDF é gerado com os dados do orçamento retornado pela tool.
+4. MASTER aprova.
+5. Somente após aprovação, fila WhatsApp processa envio.
 
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Build de release
+```bash
+npm run release:zip
+```
